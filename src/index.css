@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Bodoni Moda Variable', 'Bodoni MT', Didot, serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --color-tinta: var(--tinta);
+  --color-destaque: var(--destaque);
+}
+
+:root { --tinta: #2a1c19; --destaque: #a8231d; --papel: #f8f5ec; }
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    margin: 0; overflow: hidden; overscroll-behavior: none; background: var(--papel);
+    color: var(--tinta); font-family: var(--font-sans); -webkit-font-smoothing: antialiased;
+    transition: color .7s .25s;
+  }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 6px; border-radius: 2px; }
+  ::selection { background: var(--destaque); color: var(--papel); }
+}
+
+@utility rotulo { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+
+/* título: cada letra surge da esquerda para a direita, saindo do desfoque */
+.letra { display: inline-block; white-space: pre; animation: letraEntra .85s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--em, 0s) + var(--i) * 26ms); }
+.saindo .letra { animation: letraSai .32s ease-in both; animation-delay: calc(var(--i) * 7ms); }
+@keyframes letraEntra { from { opacity: 0; filter: blur(10px); transform: translateX(-.28em); } to { opacity: 1; filter: blur(0); transform: none; } }
+@keyframes letraSai { to { opacity: 0; filter: blur(8px); transform: translateX(-.5em); } }
+
+.surge { animation: surge .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--em, 0s); }
+.saindo .surge { animation: some .28s ease-in both; animation-delay: 0s; }
+@keyframes surge { from { opacity: 0; transform: translateY(14px); filter: blur(4px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes some { to { opacity: 0; transform: translateX(-18px); } }
+
+.fantasma { animation: fantasma 1.8s ease-out both; animation-delay: var(--em, 0s); }
+.saindo .fantasma { animation: some .3s both; }
+@keyframes fantasma { from { opacity: 0; letter-spacing: .08em; } to { opacity: .07; letter-spacing: 0; } }
+
+.seta { transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.group:hover .seta { transform: translateX(10px); }
+
+.campo { width: 100%; background: transparent; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--tinta) 45%, transparent); padding: .5rem 0; font-size: 16px; color: inherit; border-radius: 0; }
+.campo::placeholder { color: color-mix(in srgb, var(--tinta) 62%, transparent); }
+.campo:focus { outline: none; border-bottom-color: var(--destaque); box-shadow: 0 1px 0 var(--destaque); }
+
+/* celular deitado e janelas muito baixas */
+@media (max-height: 500px) and (orientation: landscape) {
+  .baixo-some { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letra, .surge, .fantasma, .saindo .letra, .saindo .surge { animation-duration: .01s; animation-delay: 0s; }
+}
